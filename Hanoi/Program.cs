@@ -232,6 +232,6 @@ static void Iteration(int numberOfDisc, int startT, int endT)
 
         moveNumber += 1;
     }
-
-    
+    //-1 to account for already starting to count at 1 instead of 0 moves
+    Console.WriteLine($"Solved the towers in {moveNumber - 1} steps.");
 }

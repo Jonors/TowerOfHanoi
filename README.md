@@ -2,15 +2,10 @@
 Built with Visual Studio code
 
 ## Getting Started 
-(how to install and run your program)
+run inside console/terminal (any number works)
 
-### Prerequisites
-### Installation
-### Usage
-(show useful examples of how a project can be used)
-
-## Roadmap 
-(what have been implemented and what are the planed features.)
+dotnet run -recursive 4
+dotnet run -iterative 4
 
 ## Contributing 
 (encourage people to work on your project)
