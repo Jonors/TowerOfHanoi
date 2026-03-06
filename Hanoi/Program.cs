@@ -5,12 +5,18 @@ using System.Security.AccessControl;
 using System.Security.Cryptography.X509Certificates;
 using Microsoft.VisualBasic;
 
-Console.WriteLine("Please enter the number of discs:");
-var numberOfDisc = int.Parse(Console.ReadLine() ?? "1");
+string mode = args[0].ToLower();
 
-//Recursive(numberOfDisc, 1, 3);
-Iteration(numberOfDisc, 1, 3);
-Console.ReadLine();
+if (!int.TryParse(args[1], out int numberOfDisc)) return;
+
+if (mode == "-recursive")
+
+    Recursive(numberOfDisc, 1, 3);
+
+else if (mode == "-iterative")
+    Iteration(numberOfDisc, 1, 3);
+
+
 
 //Recursive
 //Create the fuction and give it a number of discs to use, the starting tower and the end tower.
