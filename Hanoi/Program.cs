@@ -10,44 +10,49 @@ string mode = args[0].ToLower();
 if (!int.TryParse(args[1], out int numberOfDisc)) return;
 
 if (mode == "-recursive")
-
-    Recursive(numberOfDisc, 1, 3);
-
+{
+    //define move number so we can track the number of moves it takes to solve the tower
+     int moveNumber = 0;
+    Recursive(numberOfDisc, 1, 3, ref moveNumber);
+    Console.WriteLine($"Solved the towers in {moveNumber} steps.");
+}
+   
 else if (mode == "-iterative")
-    Iteration(numberOfDisc, 1, 3);
+{
+     Iteration(numberOfDisc, 1, 3);
+}
+   
 
 
 
 //Recursive
 //Create the fuction and give it a number of discs to use, the starting tower and the end tower.
-static void Recursive(int numberOfDisc, int startT, int endT)
+static void Recursive(int numberOfDisc, int startT, int endT, ref int moveNumber)
 {
     int otherT; //Define the "other" tower which is not the starting nor ending position for the finished puzzle.
-
-    //Track turns it takes to complete the puzzle.
-    // int turn = 0;
-
+    
+   
     //Function to display the current status of the puzzle via text
-    void Status(int numberOfDisc, int startT, int endT)
+     void Status(int numberOfDisc, int startT, int endT, ref int moveNumber)
     {
         Console.WriteLine($"Moved Disc {numberOfDisc} from Tower {startT} to Tower {endT}.");
-        //turn += 1;
+        moveNumber++;
     }
 
     //Define the case to solve f(1), the base case, which is also the final move that should be made to solve the puzzle.
     if (numberOfDisc == 1)
     {
-        Status(numberOfDisc, startT, endT);
+        Status(numberOfDisc, startT, endT,ref moveNumber);
         return;
     }
     else
     {
         otherT = 6 - (startT + endT); //Define the "other" Tower by subtracting the sum of the start end end tower, making it possible to define any Tower as start or end point.
-        Recursive(numberOfDisc - 1, startT, otherT);
-        Status(numberOfDisc, startT, endT);
-        Recursive(numberOfDisc - 1, otherT, endT);
+        Recursive(numberOfDisc - 1, startT, otherT, ref moveNumber);
+        Status(numberOfDisc, startT, endT, ref moveNumber);
+        Recursive(numberOfDisc - 1, otherT, endT, ref moveNumber);
     }
-    // Console.WriteLine($"Successfully moved{numberOfDisc} from {startT} to {endT} in {turn} turns.");
+   
 }
 
 static void Iteration(int numberOfDisc, int startT, int endT)
@@ -69,7 +74,7 @@ static void Iteration(int numberOfDisc, int startT, int endT)
     int endPos = endT;
     int otherT = 6 - (startPos + endPos); //other tower which is nor start nor end and acts as a connector
 
-    int moveNumber = 1; //track number of moves to stay on track with the algorithm.
+    int moveNumber = 1; //track number of moves to stay on track with the algorithm. Start at one so the algortihm doesnt crash wehen getting moveNumber 0;
 
     //Algorithm for even number of discs
     void moveDiscEven(int moveNumber, int numberOfDisc, int startPos, int endPos)
@@ -228,5 +233,5 @@ static void Iteration(int numberOfDisc, int startT, int endT)
         moveNumber += 1;
     }
 
-    Console.WriteLine($"Solved the towers in {moveNumber - 1} steps.");
+    
 }
